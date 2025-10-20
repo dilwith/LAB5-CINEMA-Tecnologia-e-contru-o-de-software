@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Salas - Cinema Control System</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-camera-reels"></i> Cinema Control
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="bi bi-house"></i> Início
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cadastro-filmes.html">
+                            <i class="bi bi-film"></i> Cadastro de Filmes
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="cadastro-salas.html">
+                            <i class="bi bi-building"></i> Cadastro de Salas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cadastro-sessoes.html">
+                            <i class="bi bi-calendar-event"></i> Cadastro de Sessões
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="venda-ingressos.html">
+                            <i class="bi bi-ticket"></i> Venda de Ingressos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="sessoes.html">
+                            <i class="bi bi-list-ul"></i> Sessões Disponíveis
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow">
+                    <div class="card-header bg-success text-white">
+                        <h4 class="mb-0">
+                            <i class="bi bi-building"></i> Cadastro de Salas
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <!-- Alert de Sucesso -->
+                        <div id="successAlert" class="alert alert-success alert-dismissible fade show d-none" role="alert">
+                            <i class="bi bi-check-circle"></i> Sala cadastrada com sucesso!
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+
+                        <!-- Formulário -->
+                        <form id="salaForm">
+                            <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    <label for="nomeSala" class="form-label">
+                                        <i class="bi bi-type"></i> Nome da Sala *
+                                    </label>
+                                    <input type="text" class="form-control" id="nomeSala" name="nomeSala" required 
+                                           placeholder="Ex: Sala 1, Sala VIP, etc.">
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="capacidade" class="form-label">
+                                        <i class="bi bi-people"></i> Capacidade *
+                                    </label>
+                                    <input type="number" class="form-control" id="capacidade" name="capacidade" 
+                                           min="1" max="500" required placeholder="Ex: 150">
+                                    <div class="form-text">Número máximo de pessoas na sala</div>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="tipo" class="form-label">
+                                        <i class="bi bi-display"></i> Tipo de Tecnologia *
+                                    </label>
+                                    <select class="form-select" id="tipo" name="tipo" required>
+                                        <option value="">Selecione o tipo</option>
+                                        <option value="2D">2D</option>
+                                        <option value="3D">3D</option>
+                                        <option value="IMAX">IMAX</option>
+                                        <option value="4DX">4DX</option>
+                                        <option value="VIP">VIP</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <a href="index.html" class="btn btn-secondary me-md-2">
+                                    <i class="bi bi-arrow-left"></i> Voltar
+                                </a>
+                                <button type="submit" class="btn btn-success">
+                                    <i class="bi bi-save"></i> Salvar Sala
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Lista de Salas Cadastradas -->
+                <div class="card shadow mt-4">
+                    <div class="card-header bg-secondary text-white">
+                        <h5 class="mb-0">
+                            <i class="bi bi-building-check"></i> Salas Cadastradas
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="listaSalas"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light mt-5 py-4">
+        <div class="container text-center">
+            <p>&copy; 2025 Sistema de Controle de Cinema. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Função para carregar salas do localStorage
+        function carregarSalas() {
+            const salas = JSON.parse(localStorage.getItem('salas')) || [];
+            return salas;
+        }
+
+        // Função para salvar salas no localStorage
+        function salvarSalas(salas) {
+            localStorage.setItem('salas', JSON.stringify(salas));
+        }
+
+        // Função para exibir lista de salas
+        function exibirSalas() {
+            const salas = carregarSalas();
+            const listaSalas = document.getElementById('listaSalas');
+
+            if (salas.length === 0) {
+                listaSalas.innerHTML = '<p class="text-muted">Nenhuma sala cadastrada ainda.</p>';
+                return;
+            }
+
+            let html = '<div class="row">';
+            salas.forEach((sala, index) => {
+                // Definir cor do badge baseado no tipo
+                let badgeColor = 'bg-primary';
+                switch(sala.tipo) {
+                    case '2D': badgeColor = 'bg-info'; break;
+                    case '3D': badgeColor = 'bg-warning'; break;
+                    case 'IMAX': badgeColor = 'bg-danger'; break;
+                    case '4DX': badgeColor = 'bg-success'; break;
+                    case 'VIP': badgeColor = 'bg-dark'; break;
+                }
+
+                html += `
+                    <div class="col-md-6 mb-3">
+                        <div class="card border-start border-success border-4">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6 class="card-title text-success">${sala.nomeSala}</h6>
+                                        <p class="card-text small mb-1">
+                                            <i class="bi bi-people"></i> <strong>Capacidade:</strong> ${sala.capacidade} pessoas
+                                        </p>
+                                        <p class="card-text small mb-2">
+                                            <span class="badge ${badgeColor}">
+                                                <i class="bi bi-display"></i> ${sala.tipo}
+                                            </span>
+                                        </p>
+                                    </div>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="removerSala(${index})">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+
+            listaSalas.innerHTML = html;
+        }
+
+        // Função para remover sala
+        function removerSala(index) {
+            if (confirm('Tem certeza que deseja remover esta sala?')) {
+                const salas = carregarSalas();
+                salas.splice(index, 1);
+                salvarSalas(salas);
+                exibirSalas();
+            }
+        }
+
+        // Função para gerar ID único
+        function gerarId() {
+            return Date.now().toString(36) + Math.random().toString(36).substr(2);
+        }
+
+        // Função para validar se o nome da sala já existe
+        function validarNomeSala(nome) {
+            const salas = carregarSalas();
+            return !salas.some(sala => sala.nomeSala.toLowerCase() === nome.toLowerCase());
+        }
+
+        // Event listener para o formulário
+        document.getElementById('salaForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nomeSala = document.getElementById('nomeSala').value.trim();
+            
+            // Validar se o nome da sala já existe
+            if (!validarNomeSala(nomeSala)) {
+                alert('Já existe uma sala com este nome. Por favor, escolha outro nome.');
+                return;
+            }
+
+            // Coletar dados do formulário
+            const novaSala = {
+                id: gerarId(),
+                nomeSala: nomeSala,
+                capacidade: parseInt(document.getElementById('capacidade').value),
+                tipo: document.getElementById('tipo').value
+            };
+
+            // Carregar salas existentes
+            const salas = carregarSalas();
+
+            // Adicionar nova sala
+            salas.push(novaSala);
+
+            // Salvar no localStorage
+            salvarSalas(salas);
+
+            // Limpar formulário
+            this.reset();
+
+            // Mostrar mensagem de sucesso
+            const successAlert = document.getElementById('successAlert');
+            successAlert.classList.remove('d-none');
+            
+            // Esconder alerta após 3 segundos
+            setTimeout(() => {
+                successAlert.classList.add('d-none');
+            }, 3000);
+
+            // Atualizar lista de salas
+            exibirSalas();
+        });
+
+        // Carregar salas ao carregar a página
+        document.addEventListener('DOMContentLoaded', function() {
+            exibirSalas();
+        });
+    </script>
+</body>
+</html>

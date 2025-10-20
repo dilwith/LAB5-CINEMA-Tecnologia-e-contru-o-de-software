@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinema Control System</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-camera-reels"></i> Cinema Control
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="bi bi-house"></i> Início
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cadastro-filmes.html">
+                            <i class="bi bi-film"></i> Cadastro de Filmes
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cadastro-salas.html">
+                            <i class="bi bi-building"></i> Cadastro de Salas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cadastro-sessoes.html">
+                            <i class="bi bi-calendar-event"></i> Cadastro de Sessões
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="venda-ingressos.html">
+                            <i class="bi bi-ticket"></i> Venda de Ingressos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="sessoes.html">
+                            <i class="bi bi-list-ul"></i> Sessões Disponíveis
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-md-12 text-center">
+                <h1 class="display-4 mb-4">
+                    <i class="bi bi-camera-reels text-primary"></i>
+                    Sistema de Controle de Cinema
+                </h1>
+                <p class="lead mb-5">Gerencie filmes, salas, sessões e vendas de ingressos de forma simples e eficiente.</p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="bi bi-film display-1 text-primary mb-3"></i>
+                        <h5 class="card-title">Cadastro de Filmes</h5>
+                        <p class="card-text">Adicione novos filmes ao catálogo do cinema com todas as informações necessárias.</p>
+                        <a href="cadastro-filmes.html" class="btn btn-primary">
+                            <i class="bi bi-plus-circle"></i> Cadastrar Filme
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="bi bi-building display-1 text-success mb-3"></i>
+                        <h5 class="card-title">Cadastro de Salas</h5>
+                        <p class="card-text">Configure as salas do cinema com capacidade e tecnologias disponíveis.</p>
+                        <a href="cadastro-salas.html" class="btn btn-success">
+                            <i class="bi bi-plus-circle"></i> Cadastrar Sala
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="bi bi-calendar-event display-1 text-warning mb-3"></i>
+                        <h5 class="card-title">Cadastro de Sessões</h5>
+                        <p class="card-text">Programe as sessões dos filmes definindo horários, salas e preços.</p>
+                        <a href="cadastro-sessoes.html" class="btn btn-warning">
+                            <i class="bi bi-plus-circle"></i> Cadastrar Sessão
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="bi bi-ticket display-1 text-danger mb-3"></i>
+                        <h5 class="card-title">Venda de Ingressos</h5>
+                        <p class="card-text">Realize a venda de ingressos para as sessões disponíveis.</p>
+                        <a href="venda-ingressos.html" class="btn btn-danger">
+                            <i class="bi bi-cart-plus"></i> Vender Ingresso
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="bi bi-list-ul display-1 text-info mb-3"></i>
+                        <h5 class="card-title">Sessões Disponíveis</h5>
+                        <p class="card-text">Visualize todas as sessões programadas e disponíveis para venda.</p>
+                        <a href="sessoes.html" class="btn btn-info">
+                            <i class="bi bi-eye"></i> Ver Sessões
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="bi bi-graph-up display-1 text-secondary mb-3"></i>
+                        <h5 class="card-title">Relatórios</h5>
+                        <p class="card-text">Acompanhe estatísticas e relatórios do cinema (em breve).</p>
+                        <button class="btn btn-secondary" disabled>
+                            <i class="bi bi-bar-chart"></i> Em Breve
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light mt-5 py-4">
+        <div class="container text-center">
+            <p>&copy; 2025 Sistema de Controle de Cinema. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

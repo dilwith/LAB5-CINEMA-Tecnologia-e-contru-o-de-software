@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Filmes - Cinema Control System</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-camera-reels"></i> Cinema Control
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="bi bi-house"></i> Início
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="cadastro-filmes.html">
+                            <i class="bi bi-film"></i> Cadastro de Filmes
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cadastro-salas.html">
+                            <i class="bi bi-building"></i> Cadastro de Salas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cadastro-sessoes.html">
+                            <i class="bi bi-calendar-event"></i> Cadastro de Sessões
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="venda-ingressos.html">
+                            <i class="bi bi-ticket"></i> Venda de Ingressos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="sessoes.html">
+                            <i class="bi bi-list-ul"></i> Sessões Disponíveis
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0">
+                            <i class="bi bi-film"></i> Cadastro de Filmes
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <!-- Alert de Sucesso -->
+                        <div id="successAlert" class="alert alert-success alert-dismissible fade show d-none" role="alert">
+                            <i class="bi bi-check-circle"></i> Filme cadastrado com sucesso!
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+
+                        <!-- Formulário -->
+                        <form id="filmeForm">
+                            <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    <label for="titulo" class="form-label">
+                                        <i class="bi bi-type"></i> Título *
+                                    </label>
+                                    <input type="text" class="form-control" id="titulo" name="titulo" required>
+                                </div>
+
+                                <div class="col-md-12 mb-3">
+                                    <label for="descricao" class="form-label">
+                                        <i class="bi bi-card-text"></i> Descrição *
+                                    </label>
+                                    <textarea class="form-control" id="descricao" name="descricao" rows="4" required></textarea>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="genero" class="form-label">
+                                        <i class="bi bi-tags"></i> Gênero *
+                                    </label>
+                                    <select class="form-select" id="genero" name="genero" required>
+                                        <option value="">Selecione o gênero</option>
+                                        <option value="Ação">Ação</option>
+                                        <option value="Aventura">Aventura</option>
+                                        <option value="Comédia">Comédia</option>
+                                        <option value="Drama">Drama</option>
+                                        <option value="Ficção Científica">Ficção Científica</option>
+                                        <option value="Romance">Romance</option>
+                                        <option value="Terror">Terror</option>
+                                        <option value="Suspense">Suspense</option>
+                                        <option value="Animação">Animação</option>
+                                        <option value="Documentário">Documentário</option>
+                                        <option value="Musical">Musical</option>
+                                        <option value="Fantasia">Fantasia</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="classificacao" class="form-label">
+                                        <i class="bi bi-shield-check"></i> Classificação Indicativa *
+                                    </label>
+                                    <select class="form-select" id="classificacao" name="classificacao" required>
+                                        <option value="">Selecione a classificação</option>
+                                        <option value="Livre">Livre</option>
+                                        <option value="10 anos">10 anos</option>
+                                        <option value="12 anos">12 anos</option>
+                                        <option value="14 anos">14 anos</option>
+                                        <option value="16 anos">16 anos</option>
+                                        <option value="18 anos">18 anos</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="duracao" class="form-label">
+                                        <i class="bi bi-clock"></i> Duração (minutos) *
+                                    </label>
+                                    <input type="number" class="form-control" id="duracao" name="duracao" min="1" required>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="dataEstreia" class="form-label">
+                                        <i class="bi bi-calendar"></i> Data de Estreia *
+                                    </label>
+                                    <input type="date" class="form-control" id="dataEstreia" name="dataEstreia" required>
+                                </div>
+                            </div>
+
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <a href="index.html" class="btn btn-secondary me-md-2">
+                                    <i class="bi bi-arrow-left"></i> Voltar
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-save"></i> Salvar Filme
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Lista de Filmes Cadastrados -->
+                <div class="card shadow mt-4">
+                    <div class="card-header bg-secondary text-white">
+                        <h5 class="mb-0">
+                            <i class="bi bi-collection"></i> Filmes Cadastrados
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="listaFilmes"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light mt-5 py-4">
+        <div class="container text-center">
+            <p>&copy; 2025 Sistema de Controle de Cinema. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Função para carregar filmes do localStorage
+        function carregarFilmes() {
+            const filmes = JSON.parse(localStorage.getItem('filmes')) || [];
+            return filmes;
+        }
+
+        // Função para salvar filmes no localStorage
+        function salvarFilmes(filmes) {
+            localStorage.setItem('filmes', JSON.stringify(filmes));
+        }
+
+        // Função para exibir lista de filmes
+        function exibirFilmes() {
+            const filmes = carregarFilmes();
+            const listaFilmes = document.getElementById('listaFilmes');
+
+            if (filmes.length === 0) {
+                listaFilmes.innerHTML = '<p class="text-muted">Nenhum filme cadastrado ainda.</p>';
+                return;
+            }
+
+            let html = '<div class="row">';
+            filmes.forEach((filme, index) => {
+                html += `
+                    <div class="col-md-6 mb-3">
+                        <div class="card border-start border-primary border-4">
+                            <div class="card-body">
+                                <h6 class="card-title text-primary">${filme.titulo}</h6>
+                                <p class="card-text small mb-1"><strong>Gênero:</strong> ${filme.genero}</p>
+                                <p class="card-text small mb-1"><strong>Classificação:</strong> ${filme.classificacao}</p>
+                                <p class="card-text small mb-1"><strong>Duração:</strong> ${filme.duracao} minutos</p>
+                                <p class="card-text small mb-1"><strong>Estreia:</strong> ${new Date(filme.dataEstreia).toLocaleDateString('pt-BR')}</p>
+                                <button class="btn btn-sm btn-outline-danger" onclick="removerFilme(${index})">
+                                    <i class="bi bi-trash"></i> Remover
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+
+            listaFilmes.innerHTML = html;
+        }
+
+        // Função para remover filme
+        function removerFilme(index) {
+            if (confirm('Tem certeza que deseja remover este filme?')) {
+                const filmes = carregarFilmes();
+                filmes.splice(index, 1);
+                salvarFilmes(filmes);
+                exibirFilmes();
+            }
+        }
+
+        // Função para gerar ID único
+        function gerarId() {
+            return Date.now().toString(36) + Math.random().toString(36).substr(2);
+        }
+
+        // Event listener para o formulário
+        document.getElementById('filmeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Coletar dados do formulário
+            const novoFilme = {
+                id: gerarId(),
+                titulo: document.getElementById('titulo').value,
+                descricao: document.getElementById('descricao').value,
+                genero: document.getElementById('genero').value,
+                classificacao: document.getElementById('classificacao').value,
+                duracao: parseInt(document.getElementById('duracao').value),
+                dataEstreia: document.getElementById('dataEstreia').value
+            };
+
+            // Carregar filmes existentes
+            const filmes = carregarFilmes();
+
+            // Adicionar novo filme
+            filmes.push(novoFilme);
+
+            // Salvar no localStorage
+            salvarFilmes(filmes);
+
+            // Limpar formulário
+            this.reset();
+
+            // Mostrar mensagem de sucesso
+            const successAlert = document.getElementById('successAlert');
+            successAlert.classList.remove('d-none');
+            
+            // Esconder alerta após 3 segundos
+            setTimeout(() => {
+                successAlert.classList.add('d-none');
+            }, 3000);
+
+            // Atualizar lista de filmes
+            exibirFilmes();
+        });
+
+        // Carregar filmes ao carregar a página
+        document.addEventListener('DOMContentLoaded', function() {
+            exibirFilmes();
+        });
+    </script>
+</body>
+</html>

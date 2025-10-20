@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venda de Ingressos - Cinema Control System</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-camera-reels"></i> Cinema Control
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="bi bi-house"></i> Início
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cadastro-filmes.html">
+                            <i class="bi bi-film"></i> Cadastro de Filmes
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cadastro-salas.html">
+                            <i class="bi bi-building"></i> Cadastro de Salas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cadastro-sessoes.html">
+                            <i class="bi bi-calendar-event"></i> Cadastro de Sessões
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="venda-ingressos.html">
+                            <i class="bi bi-ticket"></i> Venda de Ingressos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="sessoes.html">
+                            <i class="bi bi-list-ul"></i> Sessões Disponíveis
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <div class="card shadow">
+                    <div class="card-header bg-danger text-white">
+                        <h4 class="mb-0">
+                            <i class="bi bi-ticket"></i> Venda de Ingressos
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <!-- Alert de Sucesso -->
+                        <div id="successAlert" class="alert alert-success alert-dismissible fade show d-none" role="alert">
+                            <i class="bi bi-check-circle"></i> Ingresso vendido com sucesso!
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+
+                        <!-- Alert de Erro -->
+                        <div id="errorAlert" class="alert alert-danger alert-dismissible fade show d-none" role="alert">
+                            <i class="bi bi-exclamation-triangle"></i> <span id="errorMessage"></span>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+
+                        <!-- Verificação de Dependências -->
+                        <div id="dependencyCheck" class="alert alert-info" role="alert">
+                            <i class="bi bi-info-circle"></i> Verificando sessões disponíveis...
+                        </div>
+
+                        <!-- Formulário -->
+                        <form id="ingressoForm" style="display: none;">
+                            <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    <label for="sessao" class="form-label">
+                                        <i class="bi bi-calendar-event"></i> Sessão *
+                                    </label>
+                                    <select class="form-select" id="sessao" name="sessao" required>
+                                        <option value="">Selecione a sessão</option>
+                                    </select>
+                                </div>
+
+                                <div id="sessaoInfo" class="col-md-12 mb-4" style="display: none;">
+                                    <div class="card bg-light">
+                                        <div class="card-body">
+                                            <h6 class="card-title">Informações da Sessão</h6>
+                                            <div id="detalhesessao"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="nomeCliente" class="form-label">
+                                        <i class="bi bi-person"></i> Nome do Cliente *
+                                    </label>
+                                    <input type="text" class="form-control" id="nomeCliente" name="nomeCliente" required>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="cpf" class="form-label">
+                                        <i class="bi bi-card-text"></i> CPF *
+                                    </label>
+                                    <input type="text" class="form-control" id="cpf" name="cpf" required 
+                                           placeholder="000.000.000-00" maxlength="14">
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="assento" class="form-label">
+                                        <i class="bi bi-grid-3x3"></i> Assento *
+                                    </label>
+                                    <input type="text" class="form-control" id="assento" name="assento" required 
+                                           placeholder="Ex: A10, B15, C05" style="text-transform: uppercase;">
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="tipoPagamento" class="form-label">
+                                        <i class="bi bi-credit-card"></i> Tipo de Pagamento *
+                                    </label>
+                                    <select class="form-select" id="tipoPagamento" name="tipoPagamento" required>
+                                        <option value="">Selecione o tipo de pagamento</option>
+                                        <option value="Cartão de Crédito">Cartão de Crédito</option>
+                                        <option value="Cartão de Débito">Cartão de Débito</option>
+                                        <option value="Pix">Pix</option>
+                                        <option value="Dinheiro">Dinheiro</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <a href="index.html" class="btn btn-secondary me-md-2">
+                                    <i class="bi bi-arrow-left"></i> Voltar
+                                </a>
+                                <button type="submit" class="btn btn-danger">
+                                    <i class="bi bi-cart-check"></i> Confirmar Venda
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Lista de Ingressos Vendidos -->
+                <div class="card shadow mt-4">
+                    <div class="card-header bg-secondary text-white">
+                        <h5 class="mb-0">
+                            <i class="bi bi-ticket-perforated"></i> Ingressos Vendidos
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="listaIngressos"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light mt-5 py-4">
+        <div class="container text-center">
+            <p>&copy; 2025 Sistema de Controle de Cinema. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Função para carregar dados do localStorage
+        function carregarFilmes() {
+            return JSON.parse(localStorage.getItem('filmes')) || [];
+        }
+
+        function carregarSalas() {
+            return JSON.parse(localStorage.getItem('salas')) || [];
+        }
+
+        function carregarSessoes() {
+            return JSON.parse(localStorage.getItem('sessoes')) || [];
+        }
+
+        function carregarIngressos() {
+            return JSON.parse(localStorage.getItem('ingressos')) || [];
+        }
+
+        // Função para salvar ingressos no localStorage
+        function salvarIngressos(ingressos) {
+            localStorage.setItem('ingressos', JSON.stringify(ingressos));
+        }
+
+        // Função para formatar CPF
+        function formatarCPF(cpf) {
+            return cpf.replace(/\D/g, '').replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
+        }
+
+        // Função para validar CPF
+        function validarCPF(cpf) {
+            cpf = cpf.replace(/\D/g, '');
+            if (cpf.length !== 11) return false;
+            
+            // Verificar se todos os dígitos são iguais
+            if (/^(\d)\1{10}$/.test(cpf)) return false;
+            
+            // Validar dígitos verificadores
+            let soma = 0;
+            for (let i = 0; i < 9; i++) {
+                soma += parseInt(cpf.charAt(i)) * (10 - i);
+            }
+            let digito1 = 11 - (soma % 11);
+            if (digito1 > 9) digito1 = 0;
+            
+            soma = 0;
+            for (let i = 0; i < 10; i++) {
+                soma += parseInt(cpf.charAt(i)) * (11 - i);
+            }
+            let digito2 = 11 - (soma % 11);
+            if (digito2 > 9) digito2 = 0;
+            
+            return digito1 === parseInt(cpf.charAt(9)) && digito2 === parseInt(cpf.charAt(10));
+        }
+
+        // Função para popular select de sessões
+        function popularSessoes() {
+            const sessoes = carregarSessoes();
+            const filmes = carregarFilmes();
+            const salas = carregarSalas();
+            const selectSessao = document.getElementById('sessao');
+            
+            // Limpar options existentes
+            selectSessao.innerHTML = '<option value="">Selecione a sessão</option>';
+            
+            // Filtrar apenas sessões futuras
+            const agora = new Date();
+            const sessoesFuturas = sessoes.filter(sessao => new Date(sessao.dataHora) > agora);
+            
+            sessoesFuturas.forEach(sessao => {
+                const filme = filmes.find(f => f.id === sessao.filmeId);
+                const sala = salas.find(s => s.id === sessao.salaId);
+                
+                if (filme && sala) {
+                    const dataHora = new Date(sessao.dataHora);
+                    const dataFormatada = dataHora.toLocaleDateString('pt-BR');
+                    const horaFormatada = dataHora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+                    
+                    const option = document.createElement('option');
+                    option.value = sessao.id;
+                    option.textContent = `${filme.titulo} - ${sala.nomeSala} - ${dataFormatada} ${horaFormatada} - R$ ${parseFloat(sessao.preco).toFixed(2)}`;
+                    selectSessao.appendChild(option);
+                }
+            });
+        }
+
+        // Função para exibir informações da sessão selecionada
+        function exibirInfoSessao(sessaoId) {
+            const sessoes = carregarSessoes();
+            const filmes = carregarFilmes();
+            const salas = carregarSalas();
+            const sessaoInfo = document.getElementById('sessaoInfo');
+            const detalheSessao = document.getElementById('detalhesessao');
+            
+            if (!sessaoId) {
+                sessaoInfo.style.display = 'none';
+                return;
+            }
+            
+            const sessao = sessoes.find(s => s.id === sessaoId);
+            const filme = filmes.find(f => f.id === sessao.filmeId);
+            const sala = salas.find(s => s.id === sessao.salaId);
+            
+            if (sessao && filme && sala) {
+                const dataHora = new Date(sessao.dataHora);
+                const dataFormatada = dataHora.toLocaleDateString('pt-BR');
+                const horaFormatada = dataHora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+                
+                detalheSessao.innerHTML = `
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p class="mb-1"><strong>Filme:</strong> ${filme.titulo}</p>
+                            <p class="mb-1"><strong>Gênero:</strong> ${filme.genero}</p>
+                            <p class="mb-1"><strong>Duração:</strong> ${filme.duracao} minutos</p>
+                            <p class="mb-1"><strong>Classificação:</strong> ${filme.classificacao}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="mb-1"><strong>Sala:</strong> ${sala.nomeSala}</p>
+                            <p class="mb-1"><strong>Capacidade:</strong> ${sala.capacidade} lugares</p>
+                            <p class="mb-1"><strong>Data:</strong> ${dataFormatada}</p>
+                            <p class="mb-1"><strong>Horário:</strong> ${horaFormatada}</p>
+                            <p class="mb-1"><strong>Preço:</strong> R$ ${parseFloat(sessao.preco).toFixed(2)}</p>
+                            <p class="mb-1">
+                                <span class="badge bg-info me-1">${sessao.idioma}</span>
+                                <span class="badge bg-secondary">${sessao.formato}</span>
+                            </p>
+                        </div>
+                    </div>
+                `;
+                sessaoInfo.style.display = 'block';
+            }
+        }
+
+        // Função para verificar se sessões estão disponíveis
+        function verificarSessoes() {
+            const sessoes = carregarSessoes();
+            const dependencyCheck = document.getElementById('dependencyCheck');
+            const formulario = document.getElementById('ingressoForm');
+
+            if (sessoes.length === 0) {
+                dependencyCheck.innerHTML = `
+                    <i class="bi bi-exclamation-triangle"></i> 
+                    <strong>Atenção!</strong> Não há sessões cadastradas. 
+                    Você precisa cadastrar pelo menos uma sessão antes de vender ingressos.
+                    <br><br>
+                    <a href="cadastro-sessoes.html" class="btn btn-warning btn-sm">
+                        <i class="bi bi-calendar-event"></i> Cadastrar Sessão
+                    </a>
+                `;
+                dependencyCheck.className = 'alert alert-warning';
+                return false;
+            } else {
+                dependencyCheck.style.display = 'none';
+                formulario.style.display = 'block';
+                popularSessoes();
+                return true;
+            }
+        }
+
+        // Função para verificar se assento já está ocupado
+        function verificarAssento(sessaoId, assento) {
+            const ingressos = carregarIngressos();
+            return !ingressos.some(ingresso => 
+                ingresso.sessaoId === sessaoId && 
+                ingresso.assento.toLowerCase() === assento.toLowerCase()
+            );
+        }
+
+        // Função para exibir lista de ingressos
+        function exibirIngressos() {
+            const ingressos = carregarIngressos();
+            const sessoes = carregarSessoes();
+            const filmes = carregarFilmes();
+            const salas = carregarSalas();
+            const listaIngressos = document.getElementById('listaIngressos');
+
+            if (ingressos.length === 0) {
+                listaIngressos.innerHTML = '<p class="text-muted">Nenhum ingresso vendido ainda.</p>';
+                return;
+            }
+
+            let html = '<div class="row">';
+            ingressos.forEach((ingresso, index) => {
+                const sessao = sessoes.find(s => s.id === ingresso.sessaoId);
+                const filme = filmes.find(f => f.id === sessao?.filmeId);
+                const sala = salas.find(s => s.id === sessao?.salaId);
+                
+                if (sessao && filme && sala) {
+                    const dataHora = new Date(sessao.dataHora);
+                    const dataFormatada = dataHora.toLocaleDateString('pt-BR');
+                    const horaFormatada = dataHora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+                    html += `
+                        <div class="col-md-6 mb-3">
+                            <div class="card border-start border-danger border-4">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div class="flex-grow-1">
+                                            <h6 class="card-title text-danger">${filme.titulo}</h6>
+                                            <p class="card-text small mb-1">
+                                                <i class="bi bi-person"></i> <strong>Cliente:</strong> ${ingresso.nomeCliente}
+                                            </p>
+                                            <p class="card-text small mb-1">
+                                                <i class="bi bi-building"></i> <strong>Sala:</strong> ${sala.nomeSala}
+                                            </p>
+                                            <p class="card-text small mb-1">
+                                                <i class="bi bi-calendar"></i> <strong>Data:</strong> ${dataFormatada} ${horaFormatada}
+                                            </p>
+                                            <p class="card-text small mb-1">
+                                                <i class="bi bi-grid-3x3"></i> <strong>Assento:</strong> ${ingresso.assento}
+                                            </p>
+                                            <p class="card-text small mb-1">
+                                                <i class="bi bi-credit-card"></i> <strong>Pagamento:</strong> ${ingresso.tipoPagamento}
+                                            </p>
+                                            <p class="card-text small mb-1">
+                                                <i class="bi bi-currency-dollar"></i> <strong>Valor:</strong> R$ ${parseFloat(sessao.preco).toFixed(2)}
+                                            </p>
+                                        </div>
+                                        <button class="btn btn-sm btn-outline-danger" onclick="cancelarIngresso(${index})">
+                                            <i class="bi bi-x-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+            html += '</div>';
+
+            listaIngressos.innerHTML = html;
+        }
+
+        // Função para cancelar ingresso
+        function cancelarIngresso(index) {
+            if (confirm('Tem certeza que deseja cancelar este ingresso?')) {
+                const ingressos = carregarIngressos();
+                ingressos.splice(index, 1);
+                salvarIngressos(ingressos);
+                exibirIngressos();
+            }
+        }
+
+        // Função para gerar ID único
+        function gerarId() {
+            return Date.now().toString(36) + Math.random().toString(36).substr(2);
+        }
+
+        // Event listeners
+        document.getElementById('cpf').addEventListener('input', function(e) {
+            e.target.value = formatarCPF(e.target.value);
+        });
+
+        document.getElementById('assento').addEventListener('input', function(e) {
+            e.target.value = e.target.value.toUpperCase();
+        });
+
+        document.getElementById('sessao').addEventListener('change', function(e) {
+            exibirInfoSessao(e.target.value);
+        });
+
+        // Event listener para o formulário
+        document.getElementById('ingressoForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const cpf = document.getElementById('cpf').value;
+            const sessaoId = document.getElementById('sessao').value;
+            const assento = document.getElementById('assento').value;
+
+            // Validar CPF
+            if (!validarCPF(cpf)) {
+                document.getElementById('errorMessage').textContent = 'CPF inválido!';
+                document.getElementById('errorAlert').classList.remove('d-none');
+                return;
+            }
+
+            // Verificar se assento está disponível
+            if (!verificarAssento(sessaoId, assento)) {
+                document.getElementById('errorMessage').textContent = 'Este assento já está ocupado para esta sessão!';
+                document.getElementById('errorAlert').classList.remove('d-none');
+                return;
+            }
+
+            // Coletar dados do formulário
+            const novoIngresso = {
+                id: gerarId(),
+                sessaoId: sessaoId,
+                nomeCliente: document.getElementById('nomeCliente').value,
+                cpf: cpf,
+                assento: assento,
+                tipoPagamento: document.getElementById('tipoPagamento').value,
+                dataVenda: new Date().toISOString()
+            };
+
+            // Carregar ingressos existentes
+            const ingressos = carregarIngressos();
+
+            // Adicionar novo ingresso
+            ingressos.push(novoIngresso);
+
+            // Salvar no localStorage
+            salvarIngressos(ingressos);
+
+            // Limpar formulário
+            this.reset();
+            document.getElementById('sessaoInfo').style.display = 'none';
+
+            // Esconder alert de erro se estiver visível
+            document.getElementById('errorAlert').classList.add('d-none');
+
+            // Mostrar mensagem de sucesso
+            const successAlert = document.getElementById('successAlert');
+            successAlert.classList.remove('d-none');
+            
+            // Esconder alerta após 3 segundos
+            setTimeout(() => {
+                successAlert.classList.add('d-none');
+            }, 3000);
+
+            // Atualizar lista de ingressos
+            exibirIngressos();
+        });
+
+        // Verificar URL para sessão pré-selecionada
+        function verificarSessaoPreSelecionada() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const sessaoId = urlParams.get('sessao');
+            if (sessaoId) {
+                document.getElementById('sessao').value = sessaoId;
+                exibirInfoSessao(sessaoId);
+            }
+        }
+
+        // Carregar página
+        document.addEventListener('DOMContentLoaded', function() {
+            if (verificarSessoes()) {
+                verificarSessaoPreSelecionada();
+                exibirIngressos();
+            }
+        });
+    </script>
+</body>
+</html>
